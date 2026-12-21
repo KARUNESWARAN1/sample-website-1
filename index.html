@@ -1,16 +1,393 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KKM WOOD CRAFT</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#211711" />
+  <meta name="description" content="KKM Wood Craft, Coimbatore – custom 2D and 3D wood carving, pooja doors, temple work, decorative panels and premium interior woodwork." />
+  <title>KKM Wood Craft | Fine Wood Carving & Interior Craft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #211711;
+      --ink-soft: #33251d;
+      --gold: #c69a5b;
+      --gold-light: #e1c18e;
+      --cream: #f7f2e9;
+      --paper: #fffdf9;
+      --muted: #786c61;
+      --line: rgba(45, 31, 22, .13);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 22px 60px rgba(35, 22, 14, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .section { padding: 96px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 42px; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1,h2,h3 { font-family: var(--serif); font-weight: 600; }
+    h2 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; margin: 17px 0; letter-spacing: -.025em; }
+    .section-heading p { color: var(--muted); line-height: 1.8; max-width: 570px; margin-bottom: 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 22px; min-height: 52px; border: 1px solid var(--gold); background: var(--gold); color: #211711; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: .25s ease; }
+    .btn:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+    .btn-outline:hover { color: var(--ink); }
+    /* Header */
+    .topbar { background: #17110d; color: #cfc2b4; font-size: 11px; letter-spacing: .04em; padding: 9px 0; }
+    .topbar-inner { display: flex; justify-content: space-between; gap: 15px; }
+    .topbar a:hover { color: var(--gold-light); }
+    header { position: absolute; z-index: 10; top: 35px; left: 0; width: 100%; color: white; }
+    .nav { min-height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.2); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 43px; height: 43px; border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold-light); font-family: var(--serif); font-size: 19px; }
+    .brand-name { font-family: var(--serif); font-size: 20px; letter-spacing: .04em; line-height: 1.1; }
+    .brand-name small { display: block; margin-top: 5px; color: var(--gold-light); font: 700 8px var(--sans); letter-spacing: .28em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .nav-links a { opacity: .88; transition: .2s; }
+    .nav-links a:hover { color: var(--gold-light); opacity: 1; }
+    .nav-cta { border: 1px solid rgba(225,193,142,.8); padding: 13px 17px; color: var(--gold-light); }
+    .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.4); background: transparent; color: white; width: 44px; height: 42px; font-size: 22px; }
+    /* Hero */
+    .hero { min-height: 760px; height: min(850px, 100svh); position: relative; display: flex; align-items: center; color: white; background: #251911 url("images/hero-interior.jpg") center/cover no-repeat; }
+    .hero:before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(22,14,9,.91) 0%, rgba(25,16,10,.76) 45%, rgba(25,16,10,.18) 100%), linear-gradient(0deg, rgba(20,13,9,.55), transparent 55%); }
+    .hero-content { position: relative; z-index: 1; padding-top: 95px; max-width: 720px; }
+    .hero h1 { font-size: clamp(48px, 7.2vw, 86px); line-height: 1.02; letter-spacing: -.035em; margin: 22px 0; }
+    .hero h1 em { color: var(--gold-light); font-weight: 500; }
+    .hero p { max-width: 540px; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.9; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { position: absolute; right: max(20px, calc((100vw - 1160px)/2)); bottom: 55px; z-index: 1; writing-mode: vertical-rl; color: rgba(255,255,255,.72); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+    .hero-note:after { content: ""; display: inline-block; width: 1px; height: 55px; margin: 12px auto 0; background: var(--gold); }
+    /* Trust strip */
+    .trust-strip { background: var(--ink); color: white; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .trust-item { padding: 25px 18px; text-align: center; border-right: 1px solid rgba(255,255,255,.12); }
+    .trust-item:last-child { border: 0; }
+    .trust-item strong { display: block; color: var(--gold-light); font: 600 25px var(--serif); margin-bottom: 5px; }
+    .trust-item span { color: rgba(255,255,255,.65); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual { position: relative; padding: 0 34px 34px 0; }
+    .about-visual img { height: 560px; object-fit: cover; background: #d9c7ae; }
+    .about-visual:after { content: ""; position: absolute; right: 0; bottom: 0; width: 65%; height: 65%; border: 1px solid var(--gold); z-index: -1; }
+    .about-stamp { position: absolute; right: 0; top: 38px; background: var(--gold); padding: 20px 23px; color: var(--ink); text-align: center; }
+    .about-stamp strong { display: block; font: 600 29px var(--serif); }
+    .about-stamp span { font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .about-copy p { color: var(--muted); line-height: 1.9; font-size: 14px; }
+    .tick-list { list-style: none; padding: 0; margin: 25px 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .tick-list li { font-size: 12px; font-weight: 600; }
+    .tick-list li:before { content: "✦"; color: var(--gold); margin-right: 9px; }
+    /* Services */
+    .services { background: var(--cream); }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .service-card { background: white; box-shadow: 0 8px 30px rgba(36,24,16,.05); transition: .3s; }
+    .service-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .service-card img { height: 235px; object-fit: cover; background: #d7c6b0; }
+    .service-body { padding: 25px 25px 28px; }
+    .service-number { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+    .service-body h3 { font-size: 23px; margin: 10px 0; }
+    .service-body p { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 0; }
+    /* Feature */
+    .feature { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; background: var(--ink); color: white; }
+    .feature-image { background: #3b281c url("images/feature-carving.jpg") center/cover no-repeat; min-height: 420px; }
+    .feature-copy { padding: 80px clamp(30px,7vw,105px); align-self: center; }
+    .feature-copy h2 { color: white; }
+    .feature-copy p { color: rgba(255,255,255,.68); line-height: 1.9; font-size: 14px; }
+    .feature-points { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; }
+    .feature-points span { border: 1px solid rgba(255,255,255,.2); padding: 10px 13px; color: var(--gold-light); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 230px 230px; gap: 14px; }
+    .gallery-item { overflow: hidden; position: relative; background: #d8c7b2; }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img { height: 100%; object-fit: cover; transition: transform .6s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item:after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.55)); }
+    .gallery-item span { position: absolute; z-index: 1; left: 18px; bottom: 17px; color: white; font: 18px var(--serif); }
+    /* Process */
+    .process { background: var(--cream); }
+    .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 25px; }
+    .process-step { border-top: 1px solid #c9b69d; padding-top: 20px; }
+    .process-step b { color: var(--gold); font: 600 34px var(--serif); }
+    .process-step h3 { font-size: 20px; margin: 12px 0 8px; }
+    .process-step p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+    /* Contact */
+    .contact { background: var(--ink); color: white; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+    .contact h2 { color: white; }
+    .contact-intro { color: rgba(255,255,255,.65); line-height: 1.9; font-size: 14px; }
+    .contact-details { display: grid; gap: 18px; margin-top: 32px; }
+    .contact-detail { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border: 1px solid rgba(225,193,142,.55); color: var(--gold-light); }
+    .contact-detail small { display: block; color: var(--gold-light); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; margin: 2px 0 5px; }
+    .contact-detail span,.contact-detail a { color: rgba(255,255,255,.86); font-size: 13px; line-height: 1.6; }
+    .contact-panel { background: #2e2119; padding: 38px; border: 1px solid rgba(225,193,142,.2); }
+    .contact-panel h3 { font-size: 28px; margin-bottom: 10px; }
+    .contact-panel p { color: rgba(255,255,255,.65); font-size: 13px; line-height: 1.8; }
+    .contact-panel .btn { width: 100%; margin-top: 10px; }
+    .map-link { display: block; margin-top: 15px; text-align: center; color: var(--gold-light); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    footer { background: #17110d; color: rgba(255,255,255,.55); padding: 25px 0; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-inner strong { color: var(--gold-light); font-weight: 500; }
+    .whatsapp-float { position: fixed; z-index: 20; right: 22px; bottom: 22px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #20bd66; color: white; font-size: 25px; box-shadow: 0 8px 25px rgba(0,0,0,.25); }
+    .whatsapp-float:hover { transform: translateY(-3px); }
+    @media (max-width: 850px) {
+      .nav-links { gap: 17px; }
+      .nav-cta { display: none; }
+      .about-grid { gap: 40px; }
+      .service-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-grid { gap: 35px; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 32px, 520px); }
+      .section { padding: 70px 0; }
+      .topbar-inner { justify-content: center; }
+      .topbar-inner span:last-child { display: none; }
+      header { top: 34px; }
+      .nav { min-height: 72px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-name { font-size: 17px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; width: 100%; padding: 22px 24px; background: #211711; flex-direction: column; align-items: flex-start; gap: 20px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; width: 100%; }
+      .hero { min-height: 690px; height: 88svh; background-position: 58% center; }
+      .hero:before { background: linear-gradient(90deg,rgba(22,14,9,.88),rgba(22,14,9,.48)),linear-gradient(0deg,rgba(20,13,9,.65),transparent 70%); }
+      .hero-content { padding-top: 85px; }
+      .hero h1 { font-size: clamp(45px, 13vw, 65px); }
+      .hero p { font-size: 13px; }
+      .hero-note { display: none; }
+      .btn { min-height: 49px; padding: 13px 16px; font-size: 10px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item { padding: 20px 8px; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .trust-item:nth-child(3),.trust-item:nth-child(4) { border-bottom: 0; }
+      .trust-item strong { font-size: 23px; }
+      .about-grid,.feature,.contact-grid { grid-template-columns: 1fr; }
+      .about-visual { padding: 0 20px 20px 0; }
+      .about-visual img { height: 390px; }
+      .about-copy { padding-top: 10px; }
+      .tick-list { gap: 13px 8px; }
+      .tick-list li { font-size: 11px; }
+      .service-grid { grid-template-columns: 1fr; gap: 15px; }
+      .service-card img { height: 230px; }
+      .feature-image { min-height: 310px; }
+      .feature-copy { padding: 58px 25px 65px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px 160px; gap: 9px; }
+      .gallery-item:first-child { grid-column: span 2; grid-row: auto; }
+      .gallery-item span { left: 12px; bottom: 12px; font-size: 15px; }
+      .process-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+      .contact-panel { padding: 27px 22px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .whatsapp-float { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+    }
+  </style>
 </head>
 <body>
-  <h1>KKM WOOD CRAFT</h1>  
-  <h1>Best interior company in coimbatore</h1>
-  <h1>best 3d carving company</h1>
-  <img width="200px" src="profile.jpg" alt="">
-  <p> kkm wood craft in coimbatore </p>
-  <p>founder  name karuneswaran</p>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Coimbatore · Tamil Nadu</span>
+      <span>Crafted with care. Made to last.</span>
+      <a href="tel:+918344897333">Call: 083448 97333</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="KKM Wood Craft home">
+        <span class="brand-mark">KKM</span>
+        <span class="brand-name">KKM WOOD CRAFT<small>ARTISTRY IN WOOD</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Our Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://wa.me/918344897333?text=Hello%20KKM%20Wood%20Craft%2C%20I%20would%20like%20to%20enquire%20about%20your%20wood%20work.">Get a Quote ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Timeless craftsmanship</span>
+          <h1>Where wood<br>becomes <em>art.</em></h1>
+          <p>Beautifully detailed 2D and 3D wood carvings, traditional temple work and custom interior woodwork — crafted to bring character into your space.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://wa.me/918344897333?text=Hello%20KKM%20Wood%20Craft%2C%20I%20would%20like%20a%20quotation.">Discuss Your Project <span>↗</span></a>
+            <a class="btn btn-outline" href="#gallery">Explore Our Work</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-note">Custom wood carving · Coimbatore</div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><strong>2D + 3D</strong><span>Detailed carving</span></div>
+        <div class="trust-item"><strong>Custom</strong><span>Made to your design</span></div>
+        <div class="trust-item"><strong>Fine</strong><span>Craftsmanship</span></div>
+        <div class="trust-item"><strong>Local</strong><span>Coimbatore service</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <img src="images/about-workshop.jpg" alt="Wood carving craftsmanship at KKM Wood Craft" loading="lazy">
+          <div class="about-stamp"><strong>KKM</strong><span>Wood Craft</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">About our craft</span>
+          <h2>Tradition shaped with precision.</h2>
+          <p>At KKM Wood Craft, we turn ideas and natural wood into distinctive decorative pieces. From elegant interior details to traditional pooja and temple carvings, every project is approached with care, patience and attention to detail.</p>
+          <p>Whether you have a reference image or a design in mind, we work with you to create woodwork that complements your space.</p>
+          <ul class="tick-list">
+            <li>2D wood carving</li><li>3D wood carving</li>
+            <li>Temple woodwork</li><li>Pooja room designs</li>
+            <li>Name boards</li><li>Decorative panels</li>
+          </ul>
+          <a class="btn" href="https://wa.me/918344897333?text=Hello%2C%20I%20want%20to%20discuss%20a%20custom%20wood%20craft%20design.">Talk to Our Team ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">What we create</span>
+          <h2>Crafted for your space.</h2>
+          <p>Explore our wood carving and custom woodwork services, created for homes, pooja spaces and special interiors.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <img src="images/service-2d-carving.jpg" alt="2D wood carving design" loading="lazy">
+            <div class="service-body"><span class="service-number">01 / DETAIL WORK</span><h3>2D Wood Carving</h3><p>Elegant patterns and detailed carved designs that add depth and character to wooden surfaces.</p></div>
+          </article>
+          <article class="service-card">
+            <img src="images/service-3d-carving.jpg" alt="3D wood carving design" loading="lazy">
+            <div class="service-body"><span class="service-number">02 / SCULPTED ART</span><h3>3D Wood Carving</h3><p>Dimensional carving with rich details for statement pieces and distinctive interiors.</p></div>
+          </article>
+          <article class="service-card">
+            <img src="images/service-temple.jpg" alt="Traditional temple woodwork" loading="lazy">
+            <div class="service-body"><span class="service-number">03 / TRADITION</span><h3>Temple Work</h3><p>Traditional wooden elements and ornamental details for sacred and cultural spaces.</p></div>
+          </article>
+          <article class="service-card">
+            <img src="images/service-pooja.jpg" alt="Pooja room wooden carving" loading="lazy">
+            <div class="service-body"><span class="service-number">04 / DEVOTIONAL SPACES</span><h3>Pooja Room Designs</h3><p>Custom wooden features that bring warmth and a timeless look to your pooja space.</p></div>
+          </article>
+          <article class="service-card">
+            <img src="images/service-nameboard.jpg" alt="Decorative wooden name board" loading="lazy">
+            <div class="service-body"><span class="service-number">05 / PERSONAL TOUCH</span><h3>Wooden Name Boards</h3><p>Personalised name boards made to suit your home, style and preferred design.</p></div>
+          </article>
+          <article class="service-card">
+            <img src="images/service-panels.jpg" alt="Decorative wooden wall panel" loading="lazy">
+            <div class="service-body"><span class="service-number">06 / INTERIOR DETAILS</span><h3>Decorative Panels</h3><p>Decorative wooden panels and custom carving details for beautiful interiors.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="feature-image" role="img" aria-label="Close-up of detailed wood carving"></div>
+      <div class="feature-copy">
+        <span class="eyebrow">Made around your idea</span>
+        <h2>Your design.<br>Our craftsmanship.</h2>
+        <p>Have a design reference, sketch or inspiration photo? Share it with us. We can discuss the details, suitable woodwork and the right finish for your project.</p>
+        <div class="feature-points"><span>Custom designs</span><span>Detailed finish</span><span>Personalised work</span></div>
+        <a class="btn" href="https://wa.me/918344897333?text=Hello%20KKM%20Wood%20Craft%2C%20I%20have%20a%20reference%20design%20to%20share.">Share Your Design ↗</a>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Selected craftsmanship</span>
+          <h2>A closer look at the details.</h2>
+          <p>Replace these sample image slots with photographs of your completed projects to make this gallery your own portfolio.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="images/gallery-1.jpg" alt="Featured KKM wood carving project" loading="lazy"><span>Signature Woodwork</span></div>
+          <div class="gallery-item"><img src="images/gallery-2.jpg" alt="Decorative carved wood detail" loading="lazy"><span>Carved Details</span></div>
+          <div class="gallery-item"><img src="images/gallery-3.jpg" alt="Traditional wood design" loading="lazy"><span>Traditional Art</span></div>
+          <div class="gallery-item"><img src="images/gallery-4.jpg" alt="Custom wooden interior feature" loading="lazy"><span>Interior Features</span></div>
+          <div class="gallery-item"><img src="images/gallery-5.jpg" alt="Custom wood craft work" loading="lazy"><span>Custom Creations</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">How we work</span>
+          <h2>From your idea to the final detail.</h2>
+        </div>
+        <div class="process-grid">
+          <div class="process-step"><b>01</b><h3>Share your idea</h3><p>Tell us what you have in mind or send a reference image.</p></div>
+          <div class="process-step"><b>02</b><h3>Discuss the design</h3><p>We understand the style, dimensions and project requirements.</p></div>
+          <div class="process-step"><b>03</b><h3>Craft with care</h3><p>The agreed woodwork is created with attention to detail.</p></div>
+          <div class="process-step"><b>04</b><h3>Complete your project</h3><p>We coordinate the next steps and project handover with you.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Start a conversation</span>
+          <h2>Let’s create something beautiful in wood.</h2>
+          <p class="contact-intro">Tell us about your project. Call or WhatsApp KKM Wood Craft to discuss your wood carving and interior woodwork requirements.</p>
+          <div class="contact-details">
+            <div class="contact-detail"><span class="contact-icon">☎</span><div><small>Call us</small><a href="tel:+918344897333">083448 97333</a></div></div>
+            <div class="contact-detail"><span class="contact-icon">⌖</span><div><small>Visit us</small><span>2/137, Sangili Konar Thottam, Opposite Moondiyappa, EB Colony, Kanuvai, Pannimadai, Tamil Nadu 641108</span></div></div>
+            <div class="contact-detail"><span class="contact-icon">◷</span><div><small>Business hours</small><span>Daily · Closes at 10:00 PM (please call to confirm)</span></div></div>
+          </div>
+        </div>
+        <div class="contact-panel">
+          <span class="eyebrow">Enquire now</span>
+          <h3>Have a project in mind?</h3>
+          <p>Send us a WhatsApp message with your requirement. You can also share a reference photo or design to help us understand your idea.</p>
+          <a class="btn" href="https://wa.me/918344897333?text=Hello%20KKM%20Wood%20Craft%2C%0AI%20would%20like%20to%20enquire%20about%20a%20wood%20craft%20project.">WhatsApp Us ↗</a>
+          <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=2%2F137%2C%20Sangili%20Konar%20Thottam%2C%20Pannimadai%2C%20Coimbatore%2C%20Tamil%20Nadu%20641108">Get Directions ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <strong>KKM WOOD CRAFT</strong>. All rights reserved.</span>
+      <span>Fine wood carving · Pannimadai, Coimbatore</span>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/918344897333?text=Hello%20KKM%20Wood%20Craft" target="_blank" rel="noopener" aria-label="Chat with KKM Wood Craft on WhatsApp">✆</a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
