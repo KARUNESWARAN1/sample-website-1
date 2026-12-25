@@ -148,6 +148,22 @@
       .video-caption { font-size: 14px; }
     }
 
+
+    /* Customer Reviews */
+    .reviews-section { background: var(--cream); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .review-card { background: var(--paper); border: 1px solid var(--line); padding: 25px; box-shadow: 0 8px 28px rgba(36,24,16,.05); display: flex; flex-direction: column; min-width: 0; }
+    .review-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .review-stars { color: #c69236; letter-spacing: .12em; font-size: 17px; white-space: nowrap; }
+    .review-source { color: var(--muted); font-size: 10px; }
+    .review-card blockquote { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; flex: 1; }
+    .review-author { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }
+    .review-author strong { display: block; color: var(--ink); font: 600 17px var(--serif); }
+    .review-author span { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .review-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    @media (max-width: 850px) { .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .review-grid { grid-template-columns: 1fr; } .review-card { padding: 22px; } }
+
     /* Process */
     .process { background: var(--cream); }
     .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 25px; }
@@ -564,6 +580,48 @@
       </div>
     </section>
 
+
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Customer Feedback</span>
+          <h2>What Our Customers Say</h2>
+          <p>Read feedback shared by customers about their experience with KKM Wood Craft.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="review-top"><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google Review</span></div>
+            <blockquote>“The 3D design quality and detailing were very good. Amazing attention to detail, especially with the intricate carvings and finish. I’m really impressed with their work and would highly recommend them.”</blockquote>
+            <div class="review-author"><strong>Narayanan Veera</strong><span>4 reviews · 1 year ago</span></div>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google Review</span></div>
+            <blockquote>“They have done wonderful job for our 4+ works. Quality with best price wood carving and decor items.”</blockquote>
+            <div class="review-author"><strong>garlands partyspace</strong><span>1 review · 6 photos · 8 months ago</span></div>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google Review</span></div>
+            <blockquote>“My family searched many wood work companies but was not satisfied. KKM gave best price and best work. I’m 100% satisfied.”</blockquote>
+            <div class="review-author"><strong>Sanjay A</strong><span>1 review · 2 years ago</span></div>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google Review</span></div>
+            <blockquote>“Best work and very good approaching.”</blockquote>
+            <div class="review-author"><strong>mathan ravi</strong><span>1 review · 8 months ago</span></div>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><span class="review-source">Google Review</span></div>
+            <blockquote>“On time and accuracy.”</blockquote>
+            <div class="review-author"><strong>santhosh kumar</strong><span>4 months ago</span></div>
+          </article>
+        </div>
+        <div class="review-actions">
+          <a class="btn" href="https://g.page/r/CRvBnF8prrw-EAE/review" target="_blank" rel="noopener noreferrer">Write a Google Review ↗</a>
+          <a class="btn btn-outline" style="color: var(--ink); border-color: var(--gold);" href="https://www.google.com/search?q=KKM+Wood+Craft+Coimbatore+reviews" target="_blank" rel="noopener noreferrer">Read Google Reviews ↗</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section process" id="process">
       <div class="container">
         <div class="section-heading">
@@ -702,4 +760,3 @@
 
 </body>
 </html>
- 
