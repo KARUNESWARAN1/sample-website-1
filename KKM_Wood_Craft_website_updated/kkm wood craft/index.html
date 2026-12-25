@@ -76,6 +76,34 @@
     .nav-links a:hover { color: var(--gold-light); opacity: 1; }
     .nav-cta { border: 1px solid rgba(225,193,142,.8); padding: 13px 17px; color: var(--gold-light); }
     .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.4); background: transparent; color: white; width: 44px; height: 42px; font-size: 22px; }
+
+    /* Services dropdown */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; opacity: .88; }
+    .nav-dropdown-toggle:hover { color: var(--gold-light); opacity: 1; }
+    .nav-dropdown-menu { display: none; position: absolute; top: calc(100% + 18px); left: -18px; min-width: 235px; padding: 10px 0; background: #211711; border: 1px solid rgba(225,193,142,.35); box-shadow: 0 18px 38px rgba(0,0,0,.25); }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { display: block; }
+    .nav-dropdown-menu a { display: block; padding: 12px 18px; color: rgba(255,255,255,.88); font-size: 11px; letter-spacing: .04em; text-transform: none; white-space: nowrap; }
+    .nav-dropdown-menu a:hover { background: rgba(198,154,91,.15); color: var(--gold-light); }
+    @media (max-width: 650px) {
+      .nav-dropdown { width: 100%; }
+      .nav-dropdown-toggle { width: 100%; text-align: left; padding: 0; }
+      .nav-dropdown-menu { position: static; min-width: 0; margin-top: 10px; box-shadow: none; border: 0; border-left: 1px solid rgba(225,193,142,.4); padding: 4px 0 4px 10px; }
+      .nav-dropdown-menu a { white-space: normal; padding: 10px 12px; }
+    }
+
+    /* 7-second enquiry popup */
+    .enquiry-popup { display: none; position: fixed; inset: 0; z-index: 1000; padding: 20px; background: rgba(0,0,0,.68); align-items: center; justify-content: center; }
+    .enquiry-popup.show { display: flex; }
+    .enquiry-popup-card { position: relative; width: min(100%, 460px); max-height: 90vh; overflow-y: auto; background: #fffdf9; color: var(--ink); padding: 34px; border: 1px solid var(--gold); box-shadow: 0 25px 80px rgba(0,0,0,.35); }
+    .enquiry-popup-card h2 { font-size: 32px; margin: 8px 0 10px; }
+    .enquiry-popup-card p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .popup-close { position: absolute; right: 12px; top: 10px; border: 0; background: transparent; color: var(--ink); font-size: 28px; cursor: pointer; }
+    .popup-field { margin: 14px 0; }
+    .popup-field label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+    .popup-field input, .popup-field textarea { width: 100%; padding: 12px; border: 1px solid #d8cbbb; background: white; color: var(--ink); font: 13px var(--sans); }
+    .popup-submit { width: 100%; margin-top: 8px; cursor: pointer; }
+    @media (max-width: 480px) { .enquiry-popup-card { padding: 28px 22px; } .enquiry-popup-card h2 { font-size: 27px; } }
     /* Hero */
     .hero { min-height: 760px; height: min(850px, 100svh); position: relative; display: flex; align-items: center; color: white; background: #251911 url("images/hero-interior.jpg") center/cover no-repeat; }
     .hero:before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(22,14,9,.91) 0%, rgba(25,16,10,.76) 45%, rgba(25,16,10,.18) 100%), linear-gradient(0deg, rgba(20,13,9,.55), transparent 55%); }
@@ -287,8 +315,18 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#gallery">Our Work</a>
+        <div class="nav-dropdown" id="servicesDropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Services <span>⌄</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="services/2d-wood-carving/">2D Wood Carving</a>
+            <a href="services/3d-wood-carving/">3D Wood Carving</a>
+            <a href="services/temple-wood-work/">Temple Wood Work</a>
+            <a href="services/pooja-room/">Pooja Room Designs</a>
+            <a href="services/wooden-name-boards/">Wooden Name Boards</a>
+            <a href="services/decorative-panels/">Decorative Panels</a>
+          </div>
+        </div>
+        <a href="portfolio.html">Portfolio</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
         <a href="enquiry/">Enquiry</a>
@@ -315,7 +353,7 @@
 
           <div class="hero-actions">
             <a class="btn" href="enquiry/">Request an Enquiry <span>↗</span></a>
-            <a class="btn btn-outline" href="#gallery">Explore Our Work</a>
+            <a class="btn btn-outline" href="portfolio.html">Explore Our Portfolio</a>
           </div>
         </div>
       </div>
@@ -756,7 +794,69 @@
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
+
+  // Services dropdown: click works on touch devices; hover/focus works on desktop.
+  const servicesDropdown = document.getElementById('servicesDropdown');
+  const servicesToggle = servicesDropdown?.querySelector('.nav-dropdown-toggle');
+  if (servicesDropdown && servicesToggle) {
+    servicesToggle.addEventListener('click', () => {
+      const opened = servicesDropdown.classList.toggle('open');
+      servicesToggle.setAttribute('aria-expanded', String(opened));
+    });
+    document.addEventListener('click', (event) => {
+      if (!servicesDropdown.contains(event.target)) {
+        servicesDropdown.classList.remove('open');
+        servicesToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Show enquiry popup after 7 seconds on each page visit.
+  const enquiryPopup = document.getElementById('enquiryPopup');
+  const popupClose = document.getElementById('popupClose');
+  if (enquiryPopup) {
+    window.setTimeout(() => {
+      enquiryPopup.classList.add('show');
+      enquiryPopup.setAttribute('aria-hidden', 'false');
+    }, 7000);
+  }
+  const closePopup = () => {
+    enquiryPopup?.classList.remove('show');
+    enquiryPopup?.setAttribute('aria-hidden', 'true');
+  };
+  popupClose?.addEventListener('click', closePopup);
+  enquiryPopup?.addEventListener('click', (event) => {
+    if (event.target === enquiryPopup) closePopup();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closePopup();
+  });
+
+  document.getElementById('popupEnquiryForm')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = document.getElementById('popupName').value.trim();
+    const mobile = document.getElementById('popupMobile').value.trim();
+    const address = document.getElementById('popupAddress').value.trim();
+    const message = `Hello KKM Wood Craft, I would like to enquire.\nName: ${name}\nMobile: ${mobile}\nAddress: ${address}`;
+    window.open(`https://wa.me/918344897333?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    closePopup();
+  });
 </script>
 
-</body>
+
+  <div class="enquiry-popup" id="enquiryPopup" aria-hidden="true">
+    <div class="enquiry-popup-card" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <button class="popup-close" id="popupClose" type="button" aria-label="Close enquiry form">×</button>
+      <span class="eyebrow">KKM Wood Craft</span>
+      <h2 id="popupTitle">Let's Discuss Your Design</h2>
+      <p>Share your details and our team will connect with you on WhatsApp.</p>
+      <form id="popupEnquiryForm">
+        <div class="popup-field"><label for="popupName">Name</label><input id="popupName" name="name" type="text" placeholder="Your name" required></div>
+        <div class="popup-field"><label for="popupMobile">Mobile Number</label><input id="popupMobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9+() -]{8,18}" placeholder="Your mobile number" required></div>
+        <div class="popup-field"><label for="popupAddress">Address</label><textarea id="popupAddress" name="address" rows="2" placeholder="Your address" required></textarea></div>
+        <button class="btn popup-submit" type="submit">Send Enquiry on WhatsApp ↗</button>
+      </form>
+    </div>
+  </div>
+\n</body>
 </html>
