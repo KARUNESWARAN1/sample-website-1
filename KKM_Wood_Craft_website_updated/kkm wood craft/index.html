@@ -131,6 +131,23 @@
     .gallery-item:hover img { transform: scale(1.06); }
     .gallery-item:after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.55)); }
     .gallery-item span { position: absolute; z-index: 1; left: 18px; bottom: 17px; color: white; font: 18px var(--serif); }
+
+    /* YouTube Shorts */
+    .videos-section { background: var(--paper); }
+    .video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .video-card { background: #fff; border: 1px solid var(--line); padding: 10px; box-shadow: 0 8px 28px rgba(36,24,16,.06); }
+    .video-frame { width: 100%; aspect-ratio: 9 / 16; display: block; border: 0; background: #17110d; }
+    .video-caption { padding: 13px 5px 5px; color: var(--ink); font: 600 16px var(--serif); }
+    .video-caption span { display: block; margin-top: 5px; color: var(--muted); font: 11px var(--sans); }
+    @media (max-width: 850px) {
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (max-width: 420px) {
+      .video-grid { gap: 10px; }
+      .video-card { padding: 7px; }
+      .video-caption { font-size: 14px; }
+    }
+
     /* Process */
     .process { background: var(--cream); }
     .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 25px; }
@@ -518,6 +535,35 @@
       </div>
     </section>
 
+
+    <section class="section videos-section" id="videos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Watch Our Craft</span>
+          <h2>KKM Wood Craft Videos</h2>
+          <p>Watch our wood carving and craftsmanship videos. Explore our work and get ideas for your own wooden interior project.</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/vUj5vgEdxzA" title="KKM Wood Craft YouTube Short 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-caption">Our Wood Craft <span>Watch on KKM Wood Craft</span></div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/l4lDVoBqnoc" title="KKM Wood Craft YouTube Short 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-caption">Carving Details <span>Watch on KKM Wood Craft</span></div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/TOMxupJOjkc" title="KKM Wood Craft YouTube Short 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-caption">Traditional Wood Art <span>Watch on KKM Wood Craft</span></div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/e1QyrjuZ8rQ" title="KKM Wood Craft YouTube Short 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-caption">Our Craftsmanship <span>Watch on KKM Wood Craft</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section process" id="process">
       <div class="container">
         <div class="section-heading">
@@ -656,3 +702,4 @@
 
 </body>
 </html>
+ 
